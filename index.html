@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerPlugs Training Guide — Ultrahuman</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#fff;--bg:#fafafa;--bg2:#f5f5f5;
+  --black:#000;--text:#1a1a1a;--text2:#555;--text3:#888;--text4:#aaa;
+  --border:#e5e5e5;--border2:#ddd;
+  --green:#22c55e;--red:#ef4444;--blue:#2563eb;--orange:#f97316;
+  --teal:#0891b2;--pink:#ec4899;--violet:#8b5cf6;--yellow:#eab308;
+  --green-bg:rgba(34,197,94,.06);--red-bg:rgba(239,68,68,.06);
+  --blue-bg:rgba(37,99,235,.06);--orange-bg:rgba(249,115,22,.06);
+  --teal-bg:rgba(8,145,178,.06);--pink-bg:rgba(236,72,153,.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--white);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:#fff}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:100}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo svg{width:28px;height:28px}
+.nav-logo span{font-size:13px;font-weight:600;letter-spacing:.5px;color:var(--text)}
+
+/* TAB BAR */
+.tab-bar{position:fixed;top:56px;left:0;right:0;height:48px;display:flex;align-items:center;padding:0 48px;gap:4px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:99;overflow-x:auto}
+.tab-btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:8px 20px;border-radius:8px;border:1px solid transparent;background:none;color:var(--text3);cursor:pointer;transition:all .2s;white-space:nowrap;position:relative}
+.tab-btn:hover{color:var(--text);background:var(--bg)}
+.tab-btn.active{color:var(--black);font-weight:600;background:var(--bg2);border-color:var(--border)}
+
+/* PAID DROPDOWN */
+.paid-tab-wrap{position:relative;display:inline-flex;align-items:center}
+.paid-dd-trigger{display:inline-flex;align-items:center;gap:4px}
+.paid-dd-trigger svg{width:14px;height:14px;transition:transform .2s}
+.paid-tab-wrap.open .paid-dd-trigger svg{transform:rotate(180deg)}
+.paid-dropdown{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;background:var(--white);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:6px;display:none;z-index:200}
+.paid-tab-wrap.open .paid-dropdown{display:block}
+.dd-item{display:block;padding:9px 14px;font-size:13px;color:var(--text2);border-radius:6px;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'Inter',sans-serif}
+.dd-item:hover{background:var(--bg);color:var(--black)}
+.dd-item.active{color:var(--green);font-weight:600;background:var(--green-bg)}
+.dd-divider{height:1px;background:var(--border);margin:4px 8px}
+
+/* MAIN CONTENT */
+main{padding-top:104px}
+.tab-content{display:none;animation:fadeIn .3s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.sec{padding:48px 48px 64px}
+.wrap{max-width:1200px;margin:0 auto}
+.lbl{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.sec h2{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--black);margin-bottom:4px;line-height:1.2}
+.title-line{width:48px;height:3px;border-radius:2px;margin:12px 0 16px}
+.sub{color:var(--text2);font-size:15px;max-width:680px;margin-bottom:40px;line-height:1.7}
+
+/* OVERVIEW CARDS */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px}
+.ov-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;border-left:3px solid var(--green)}
+.ov-card h3{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--black)}
+.ov-card p{font-size:13px;color:var(--text2);line-height:1.7}
+.ov-card strong{color:var(--black)}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);background:var(--bg);border-bottom:1px solid var(--border);font-weight:600}
+td{padding:12px 16px;border-bottom:1px solid var(--bg2);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover{background:var(--bg)}
+.pp-name{font-weight:600;color:var(--black);white-space:nowrap}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:600;white-space:nowrap;display:inline-block}
+.b-paid{background:rgba(34,197,94,.08);color:var(--green)}
+.b-free{background:rgba(37,99,235,.08);color:var(--blue)}
+.b-longevity{background:rgba(239,68,68,.06);color:var(--red)}
+.b-productivity{background:rgba(249,115,22,.06);color:var(--orange)}
+.b-womens{background:rgba(236,72,153,.06);color:var(--pink)}
+.b-sleep{background:rgba(8,145,178,.06);color:var(--teal)}
+
+/* PP CARDS */
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:24px;overflow:hidden}
+.pcard-head{padding:24px 28px 16px;border-bottom:1px solid var(--bg2);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.pcard-head h4{font-size:20px;font-weight:800;color:var(--black)}
+.pcard-badges{display:flex;gap:8px;align-items:center}
+.price{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 12px;border-radius:6px;font-weight:600}
+.price-paid{background:rgba(34,197,94,.08);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+.price-free{background:rgba(37,99,235,.08);color:var(--blue);border:1px solid rgba(37,99,235,.2)}
+.pcard-body{padding:24px 28px}
+.avail-bar{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);background:var(--bg);padding:10px 16px;border-radius:8px;margin-bottom:20px;line-height:1.8}
+.avail-bar strong{color:var(--text2)}
+.avail-footer{font-size:12px;color:var(--text3);background:var(--bg);padding:14px 18px;border-radius:8px;margin-top:20px;line-height:1.8;border-top:1px solid var(--border)}
+.avail-footer strong{color:var(--text2);font-weight:600}
+.avail-footer .region-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text4);font-weight:600;display:block;margin-bottom:4px}
+.img-spot{width:100%;border-radius:10px;overflow:hidden;margin-bottom:20px;border:1px solid var(--border);position:relative;background:var(--bg2)}
+.img-spot img{width:100%;display:block;object-fit:cover}
+.img-spot-placeholder{width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;color:var(--text4);font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+
+/* ONE-LINER */
+.oneliner{font-size:15px;color:var(--text);font-weight:400;margin-bottom:24px;line-height:1.7;padding-left:16px;border-left:3px solid var(--green)}
+
+/* SECTION LABELS IN CARDS */
+.card-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* TALKING POINTS */
+.tp{background:var(--bg);border-radius:8px;padding:14px 18px;margin-bottom:8px;font-size:13px;color:var(--text);line-height:1.7;border-left:3px solid var(--green);position:relative}
+
+/* PITCH GRID */
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.pitch-item{background:var(--bg);border-radius:8px;padding:14px 16px;border-left:3px solid var(--border2)}
+.pitch-item .persona{font-size:12px;font-weight:700;color:var(--black);margin-bottom:3px}
+.pitch-item .line{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* OBJECTIONS */
+.obj{border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:8px}
+.obj .q{font-size:13px;font-weight:600;color:var(--black);margin-bottom:4px}
+.obj .a{font-size:13px;color:var(--text2);line-height:1.6}
+.obj .a::before{content:'\2192\00a0';color:var(--green);font-weight:700}
+
+/* INTERNAL NOTE */
+.note{background:rgba(249,115,22,.04);border:1px solid rgba(249,115,22,.15);border-radius:8px;padding:16px 18px;margin-top:16px;font-size:12px;color:var(--text2);line-height:1.7}
+.note-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:6px}
+
+/* STEPS */
+.steps{counter-reset:s}
+.step{counter-increment:s;padding-left:36px;margin-bottom:14px;position:relative}
+.step::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text3)}
+.step h6{font-size:13px;font-weight:700;color:var(--black);margin-bottom:2px}
+.step p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* CAT HEADER */
+.cat-hdr{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cat-hdr h3{font-size:20px;font-weight:800;color:var(--black)}
+.cat-hdr .cnt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);margin-left:4px}
+
+/* REC TABLE */
+.rec-table{width:100%;border-collapse:collapse;font-size:13px}
+.rec-table th{text-align:left;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);background:var(--bg);border-bottom:1px solid var(--border)}
+.rec-table td{padding:12px 16px;border-bottom:1px solid var(--bg2);vertical-align:top}
+.rec-table tr:hover{background:var(--bg)}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{padding:18px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;color:var(--black);transition:color .2s}
+.faq-q:hover{color:var(--green)}
+.faq-q .plus{font-size:18px;color:var(--text4);transition:transform .3s;flex-shrink:0;width:20px;text-align:center}
+.faq-item.open .plus{transform:rotate(45deg);color:var(--green)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1)}
+.faq-item.open .faq-ans{max-height:600px}
+.faq-ans-inner{padding:0 0 18px;font-size:14px;color:var(--text2);line-height:1.7}
+
+/* CALLOUT */
+.callout{background:var(--green-bg);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:16px 20px;font-size:14px;color:var(--text);line-height:1.6;margin:20px 0;font-weight:500}
+.callout.orange{background:var(--orange-bg);border-left-color:var(--orange)}
+
+/* DIVIDER */
+.divider{width:100%;height:1px;background:var(--border);margin:48px 0}
+
+/* FOOTER */
+footer{padding:40px 48px;text-align:center;border-top:1px solid var(--border);background:var(--bg);font-size:12px;color:var(--text3)}
+
+/* PP NAV (within paid tab) */
+.pp-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.pp-nav-btn{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--text2);cursor:pointer;transition:all .2s}
+.pp-nav-btn:hover{border-color:var(--green);color:var(--green)}
+.pp-nav-btn.active{border-color:var(--green);color:var(--green);background:var(--green-bg);font-weight:600}
+
+/* PAID SUB-VIEWS */
+.pp-view{display:none;animation:fadeIn .3s ease}
+.pp-view.active{display:block}
+
+/* COLOR VARIANTS FOR BORDERS */
+.tp.red{border-left-color:var(--red)}.tp.blue{border-left-color:var(--blue)}.tp.orange{border-left-color:var(--orange)}.tp.pink{border-left-color:var(--pink)}.tp.teal{border-left-color:var(--teal)}.tp.yellow{border-left-color:var(--yellow)}
+.oneliner.red{border-left-color:var(--red)}.oneliner.blue{border-left-color:var(--blue)}.oneliner.orange{border-left-color:var(--orange)}.oneliner.pink{border-left-color:var(--pink)}.oneliner.teal{border-left-color:var(--teal)}
+.pitch-item.green{border-left-color:var(--green)}.pitch-item.red{border-left-color:var(--red)}.pitch-item.blue{border-left-color:var(--blue)}.pitch-item.orange{border-left-color:var(--orange)}.pitch-item.pink{border-left-color:var(--pink)}.pitch-item.teal{border-left-color:var(--teal)}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .tab-bar{padding:0 16px;gap:2px}
+  .tab-btn{font-size:12px;padding:7px 14px}
+  .sec{padding:32px 20px 48px}
+  .ov-grid{grid-template-columns:1fr}.pitch-grid{grid-template-columns:1fr}
+  .pcard-head{flex-direction:column}
+  .pp-nav{gap:6px}
+  .paid-dropdown{min-width:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" fill="#000"/><path d="M12 8l-3 2v4l3 2 3-2v-4l-3-2z" fill="#fff"/></svg>
+    <span>PowerPlugs Training</span>
+  </div>
+</nav>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <div class="paid-tab-wrap">
+    <button class="tab-btn paid-dd-trigger" data-tab="paid">Paid PowerPlugs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="paid-dropdown">
+      <button class="dd-item" data-pp="all">All Paid PowerPlugs</button>
+      <div class="dd-divider"></div>
+      <button class="dd-item" data-pp="afib">AFib Detection</button>
+      <button class="dd-item" data-pp="cardio">Cardio Adaptability</button>
+      <button class="dd-item" data-pp="co-pro">C&O Pro</button>
+      <button class="dd-item" data-pp="co-plus">C&O Plus</button>
+      <button class="dd-item" data-pp="respiratory">Respiratory Health</button>
+      <button class="dd-item" data-pp="tesla">Tesla UltraSync</button>
+      <button class="dd-item" data-pp="migraine">Migraine</button>
+    </div>
+  </div>
+  <button class="tab-btn" data-tab="free">Free PowerPlugs</button>
+  <button class="tab-btn" data-tab="recommend">Recommend</button>
+  <button class="tab-btn" data-tab="faq">FAQ</button>
+</div>
+
+<main>
+
+<!-- ==================== TAB: OVERVIEW ==================== -->
+<div class="tab-content active" id="tab-overview">
+
+  <!-- HERO -->
+  <section class="sec" style="padding-top:48px;text-align:center;background:var(--white)">
+    <div class="wrap">
+      <div style="margin-bottom:24px">
+        <img src="https://public-web-assets.uh-static.com/web_v2/backgrounds/ring-air-hero.png" alt="Ultrahuman Ring AIR" style="max-width:280px;width:100%;margin:0 auto;display:block;border-radius:16px">
+      </div>
+      <h1 style="font-size:clamp(32px,5.5vw,52px);font-weight:800;color:var(--black);line-height:1.15;margin-bottom:16px">PowerPlugs<br>Training Guide</h1>
+      <p style="font-size:17px;color:var(--text2);max-width:560px;margin:0 auto 8px;line-height:1.7">Everything you need to sell PowerPlugs at retail. What they do, who they're for, what to say.</p>
+    </div>
+  </section>
+
+  <!-- WHAT ARE POWERPLUGS -->
+  <section class="sec" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--green)">START HERE</div>
+      <h2>What are PowerPlugs?</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--blue),var(--orange))"></div>
+      <p class="sub">PowerPlugs are the app store for the Ultrahuman Ring. Software features you activate in the app &mdash; each one takes your Ring's data and applies it to a specific area of your life.</p>
+
+      <div class="callout" style="font-size:15px;padding:20px 24px;margin-bottom:32px">
+        <strong>The simplest way to explain it:</strong> The Ring is the hardware. PowerPlugs are optional power-ups you add based on your life. A marathon runner, a new mom, a Tesla owner, and someone on GLP-1 medication all wear the <strong>same Ring</strong> &mdash; but each activates different PowerPlugs to make it personal.
+      </div>
+
+      <div class="ov-grid">
+        <div class="ov-card">
+          <h3>19 Total PowerPlugs</h3>
+          <p><strong>12 are free.</strong> 7 are paid. Free ones use Ultrahuman's own algorithms. Paid ones license third-party medical/science technology. The Ring works perfectly without any paid PowerPlugs.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--blue)">
+          <h3>Not a Subscription</h3>
+          <p>Ultrahuman is a <strong>no-subscription platform</strong>. Paid PowerPlugs are individual, optional purchases &mdash; not a recurring platform fee. Cancel anytime. Ring keeps working.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--orange)">
+          <h3>How to Activate</h3>
+          <p>Open app &rarr; Ring AIR homepage &rarr; <strong>"Activate more PowerPlugs"</strong> &rarr; Browse &rarr; Tap "Get." Multiple PowerPlugs run simultaneously.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--violet)">
+          <h3>Your Sales Approach</h3>
+          <p>Don't sell the catalog. Sell the <strong>one PowerPlug that matches their life right now</strong>. The one that makes them say "wait, it does that?"</p>
+        </div>
+      </div>
+
+      <div class="card-lbl" style="color:var(--text3)">WHY SOME ARE PAID &mdash; THE PARTNERS</div>
+      <div class="ov-grid" style="margin-bottom:0">
+        <div class="ov-card" style="border-left-color:var(--red)">
+          <h3>FibriCheck</h3>
+          <p>Medical-grade heart monitoring. CE-marked, FDA-cleared. Powers <strong>AFib Detection</strong> and <strong>Cardio Adaptability</strong>.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--pink)">
+          <h3>OvuSense</h3>
+          <p>15+ years of fertility science. 260K+ cycles. CE &amp; FDA registered. Powers <strong>C&amp;O Pro/Plus</strong>.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--teal)">
+          <h3>Sleep Cycle</h3>
+          <p>3 billion+ sleep sessions analyzed. World's largest sleep dataset. Powers <strong>Respiratory Health</strong>.</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--orange)">
+          <h3>Click Therapeutics</h3>
+          <p>First FDA-authorized digital migraine therapeutic. Same principles power the <strong>Migraine</strong> PowerPlug.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWLY LAUNCHED -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--green)">NEWLY LAUNCHED</div>
+      <h2>What's New</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--green),var(--blue))"></div>
+      <p class="sub">Three new PowerPlugs just launched. Know what they are so you can mention them.</p>
+
+      <div class="ov-grid">
+        <div class="ov-card" style="border-left-color:var(--green)">
+          <h3>GLP-1 Management <span class="badge b-free" style="margin-left:6px">Free</span></h3>
+          <p>First smart ring with a dedicated GLP-1 mode. Tracks if weight management medication is working. In US, India, UAE &mdash; users can consult a doctor and order medication through the app. <strong>30K+ waitlist with zero marketing.</strong></p>
+          <p style="margin-top:8px;font-size:12px;color:var(--text3)">Full details in Free PowerPlugs tab</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--orange)">
+          <h3>Migraine <span class="badge b-paid" style="margin-left:6px">$5.99/mo</span></h3>
+          <p>8-week guided wellness journey by Click Therapeutics. Reads biometric signals 24-72 hours before pain hits. <strong>India &amp; UAE only.</strong> 1 in 7 people get migraines. Wellness product, not a SaMD.</p>
+          <p style="margin-top:8px;font-size:12px;color:var(--text3)">Full details in Paid PowerPlugs tab</p>
+        </div>
+        <div class="ov-card" style="border-left-color:var(--blue)">
+          <h3>BetterHelp <span class="badge b-free" style="margin-left:6px">Free</span></h3>
+          <p>Daily therapist-written mental wellness reads. 3 minutes, 15+ topics. <strong>US:</strong> 50% off BetterHelp = all PowerPlugs free for 1 year. <strong>Canada/UK:</strong> 50% off = free Ring AIR.</p>
+          <p style="margin-top:8px;font-size:12px;color:var(--text3)">Full details in Free PowerPlugs tab</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY QUESTIONS -->
+  <section class="sec" style="background:var(--white)">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--violet)">KNOW THIS</div>
+      <h2>Questions You'll Get</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--violet),var(--green))"></div>
+      <p class="sub">Answers to the first things customers ask about PowerPlugs.</p>
+
+      <div class="faq-list" style="max-width:800px">
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Why should I pay for a PowerPlug? I already bought the Ring.<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">The Ring is no-subscription &mdash; you own it forever. Paid PowerPlugs are <strong>optional add-ons</strong> that use licensed technology from specialized partners (FibriCheck, OvuSense, Sleep Cycle, Click Therapeutics). You're paying for their expertise, not an Ultrahuman subscription. Think of it like buying a phone (Ring) vs. buying premium apps (PowerPlugs).</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Are PowerPlugs mandatory? What if I don't want any?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Totally optional. The Ring works perfectly without any paid PowerPlugs. You already get sleep tracking, HRV, heart rate, movement, and more. PowerPlugs let you go deeper in specific areas &mdash; only activate what matters to you. 12 of 19 are completely free.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is this a subscription model? I thought Ultrahuman doesn't do subscriptions.<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">It's not. The Ring has no subscription &mdash; that hasn't changed. Paid PowerPlugs are <strong>individual, optional purchases</strong> for premium features from third-party partners. You pick what you want, cancel anytime, and the Ring keeps working regardless.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I try before I pay?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Yes. Every paid PowerPlug has a free trial. Typically 3-day for monthly plans and 7-day for yearly plans. C&amp;O has 7-day and 30-day trials. No commitment &mdash; cancel during the trial and you're never charged.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I run multiple PowerPlugs at the same time?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Yes, they all run simultaneously. Only exception: Cycle &amp; Ovulation and Pregnancy Insights can't be active at the same time (because pregnancy recalibrates your baselines differently).</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Why don't I see certain PowerPlugs in my app?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Some PowerPlugs are region-specific due to regulatory requirements. AFib and Cardio Adaptability are never in the same country. C&amp;O Pro and Plus are never in the same country. Migraine is India &amp; UAE only. You see what's available in your region.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REFERENCE TABLE -->
+  <section class="sec" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="card-lbl" style="color:var(--text3)">ALL POWERPLUGS &mdash; 7 PAID, 12 FREE</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>PowerPlug</th><th>Category</th><th>Price</th><th>One-Liner</th></tr></thead>
+          <tbody>
+            <tr><td class="pp-name">AFib Detection</td><td><span class="badge b-longevity">Longevity</span></td><td><span class="badge b-paid">$4.99-6.99/mo</span></td><td>Medical-grade AFib detection by FibriCheck</td></tr>
+            <tr><td class="pp-name">Cardio Adaptability</td><td><span class="badge b-longevity">Longevity</span></td><td><span class="badge b-paid">~$3/mo</span></td><td>How your heart adapts to stress and recovery</td></tr>
+            <tr><td class="pp-name">C&amp;O Pro</td><td><span class="badge b-womens">Women's Health</span></td><td><span class="badge b-paid">$3.99/mo</span></td><td>Clinically validated ovulation confirmation &mdash; 90%+ accuracy</td></tr>
+            <tr><td class="pp-name">C&amp;O Plus</td><td><span class="badge b-womens">Women's Health</span></td><td><span class="badge b-paid">$3.99/mo</span></td><td>Advanced cycle &amp; ovulation insights &mdash; wellness language</td></tr>
+            <tr><td class="pp-name">Respiratory Health</td><td><span class="badge b-sleep">Sleep</span></td><td><span class="badge b-paid">~$4/mo</span></td><td>Sleep-disordered breathing detection, powered by Sleep Cycle</td></tr>
+            <tr><td class="pp-name">Tesla UltraSync</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-paid">$6.90/mo</span></td><td>World's first wearable-to-car health integration</td></tr>
+            <tr><td class="pp-name">Migraine</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-paid">$5.99/mo</span></td><td>8-week guided wellness journey by Click Therapeutics</td></tr>
+            <tr><td class="pp-name">Caffeine Window</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-free">Free</span></td><td>When to drink coffee and when to stop</td></tr>
+            <tr><td class="pp-name">Phase Alignment</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-free">Free</span></td><td>Your personal circadian rhythm decoded</td></tr>
+            <tr><td class="pp-name">Vitamin D</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-free">Free</span></td><td>Sun exposure tracking based on skin type + live UV</td></tr>
+            <tr><td class="pp-name">Screen Time</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-free">Free</span></td><td>Aligns screen habits to your sleep cycle</td></tr>
+            <tr><td class="pp-name">C&amp;O Free</td><td><span class="badge b-womens">Women's Health</span></td><td><span class="badge b-free">Free</span></td><td>Predicts fertile window using 3 live biomarkers</td></tr>
+            <tr><td class="pp-name">Pregnancy Insights</td><td><span class="badge b-womens">Women's Health</span></td><td><span class="badge b-free">Free</span></td><td>Recalibrates all Ring scores for pregnancy</td></tr>
+            <tr><td class="pp-name">Smart Alarm</td><td><span class="badge b-sleep">Sleep</span></td><td><span class="badge b-free">Free</span></td><td>Wakes you at lightest sleep phase</td></tr>
+            <tr><td class="pp-name">Social Jetlag</td><td><span class="badge b-sleep">Sleep</span></td><td><span class="badge b-free">Free</span></td><td>Measures your weekday-weekend sleep gap</td></tr>
+            <tr><td class="pp-name">New Parent</td><td><span class="badge b-sleep">Sleep</span></td><td><span class="badge b-free">Free</span></td><td>Scoring for fragmented parenting sleep</td></tr>
+            <tr><td class="pp-name">Shift Work</td><td><span class="badge b-sleep">Sleep</span></td><td><span class="badge b-free">Free</span></td><td>Scoring for non-standard schedules</td></tr>
+            <tr><td class="pp-name">GLP-1 Management</td><td><span class="badge b-longevity">Longevity</span></td><td><span class="badge b-free">Free</span></td><td>Monitor your GLP-1 journey with Ring data</td></tr>
+            <tr><td class="pp-name">BetterHelp</td><td><span class="badge b-productivity">Productivity</span></td><td><span class="badge b-free">Free</span></td><td>Daily therapist-written mental wellness reads</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout orange">
+        <strong>Note:</strong> AFib &amp; Cardio Adaptability are never in the same country. C&amp;O Pro &amp; C&amp;O Plus are never in the same country. Customers only see what's available in their region.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== TAB: PAID POWERPLUGS ==================== -->
+<div class="tab-content" id="tab-paid">
+  <section class="sec">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--green)">PAID POWERPLUGS</div>
+      <h2>Deep Dive: Paid PowerPlugs</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--green),var(--teal))"></div>
+      <p class="sub">7 premium PowerPlugs powered by partner technology. Each has a free trial.</p>
+
+      <!-- PP SELECTOR NAV -->
+      <div class="pp-nav">
+        <button class="pp-nav-btn active" data-pp="all">All</button>
+        <button class="pp-nav-btn" data-pp="afib">AFib Detection</button>
+        <button class="pp-nav-btn" data-pp="cardio">Cardio Adaptability</button>
+        <button class="pp-nav-btn" data-pp="co-pro">C&O Pro</button>
+        <button class="pp-nav-btn" data-pp="co-plus">C&O Plus</button>
+        <button class="pp-nav-btn" data-pp="respiratory">Respiratory Health</button>
+        <button class="pp-nav-btn" data-pp="tesla">Tesla UltraSync</button>
+        <button class="pp-nav-btn" data-pp="migraine">Migraine</button>
+      </div>
+
+      <!-- AFIB -->
+      <div class="pp-view active" data-ppview="afib">
+        <div class="pcard" id="pp-afib">
+          <div class="pcard-head">
+            <div><h4>AFib Detection</h4><span class="badge b-longevity" style="margin-top:6px">Longevity</span></div>
+            <div class="pcard-badges"><span class="price price-paid">$4.99&ndash;6.99/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner red">Medical-grade atrial fibrillation detection on your wrist. Powered by FibriCheck &mdash; a CE-marked, FDA-cleared clinical algorithm. Catches AFib that 85% of people never feel.</div>
+            <div class="img-spot"><div class="img-spot-placeholder" style="background:var(--red-bg);color:var(--red)">Add app screenshot &mdash; AFib detection result screen (from app)</div></div>
+            <div class="card-lbl" style="color:var(--red)">WHO TO PITCH</div>
+            <div class="pitch-grid">
+              <div class="pitch-item red"><div class="persona">40+ year olds</div><div class="line">"1 in 3 people will develop AFib in their lifetime. Risk starts climbing at 40."</div></div>
+              <div class="pitch-item red"><div class="persona">Athletes</div><div class="line">"Endurance athletes have 2-5x higher AFib risk. The fitter you are, the more this matters."</div></div>
+              <div class="pitch-item red"><div class="persona">Family history</div><div class="line">"If a parent had AFib or stroke, your risk is higher. This watches while you sleep."</div></div>
+              <div class="pitch-item red"><div class="persona">Young people</div><div class="line">"Reps and macros for your heart. You track everything else, why not this?"</div></div>
+            </div>
+            <div class="card-lbl" style="color:var(--red)">KEY TALKING POINTS</div>
+            <div class="tp red">"85% of AFib episodes have zero symptoms. No dizziness, no palpitations, nothing. This catches what you can't feel."</div>
+            <div class="tp red">"Powered by FibriCheck &mdash; used in hospitals and clinics globally. CE-marked, FDA-cleared. Now on a ring."</div>
+            <div class="tp red">"A Holter monitor costs $200-500 for 24-48 hours. This monitors every single night, continuously."</div>
+            <div class="tp red">"Undetected AFib increases stroke risk 5x. This isn't a nice-to-have &mdash; it's a safety net."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"I'm too young for heart problems."</div><div class="a">AFib doesn't care about age. Athletes in their 20s-30s get it. 1 in 3 lifetime risk starts building now.</div></div>
+            <div class="obj"><div class="q">"I'd feel it if something was wrong."</div><div class="a">85% of episodes are silent. No symptoms. That's exactly why passive monitoring matters.</div></div>
+            <div class="obj"><div class="q">"My Apple Watch already does this."</div><div class="a">Apple Watch checks when you're still. This monitors continuously while you sleep &mdash; when most AFib episodes happen.</div></div>
+            <div class="note"><div class="note-lbl">Internal</div>AFib and Cardio Adaptability are mutually exclusive by country. Same FibriCheck partner, different algorithms.</div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>Australia, New Zealand, United Kingdom, Ireland, Singapore, UAE, Saudi Arabia, Germany, Czech Republic, Switzerland, Spain, Netherlands, France, Poland, Austria, Italy, Belgium</strong><br>Trial: 3-day (monthly) / 7-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDIO -->
+      <div class="pp-view active" data-ppview="cardio">
+        <div class="pcard" id="pp-cardio">
+          <div class="pcard-head">
+            <div><h4>Cardio Adaptability</h4><span class="badge b-longevity" style="margin-top:6px">Longevity</span></div>
+            <div class="pcard-badges"><span class="price price-paid">~$3/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner red">Measures how your heart adapts to stress and recovery &mdash; like a sports cardiologist analyzing your heart every night. Powered by FibriCheck.</div>
+            <div class="img-spot"><div class="img-spot-placeholder" style="background:var(--red-bg);color:var(--red)">Add app screenshot &mdash; Tachogram / Lorenz plot view (from app)</div></div>
+            <div class="card-lbl" style="color:var(--red)">HOW IT WORKS &mdash; PLAIN LANGUAGE</div>
+            <div class="tp red"><strong>Tachograms:</strong> A timeline of every single heartbeat overnight. Shows whether your heart speeds up/slows down smoothly (healthy) or erratically (stressed).</div>
+            <div class="tp red"><strong>Lorenz plots:</strong> Each heartbeat plotted against the next. Healthy hearts make a tight, organized pattern. Stressed hearts make a scattered pattern. Like a fingerprint for rhythm quality.</div>
+            <div class="tp red"><strong>Cardio stress levels:</strong> Combines both into Low / Moderate / High / Very High. You don't need to read the plots &mdash; the score tells you.</div>
+            <div class="card-lbl" style="color:var(--red)">KEY TALKING POINTS</div>
+            <div class="tp red">"Reps and macros &mdash; but for your heart. You track everything else, why not this?"</div>
+            <div class="tp red">"Every night, the Ring acts like a sports cardiologist. Clinical tools, now on your wrist."</div>
+            <div class="tp red">"Doesn't just say 'your HRV is 45.' Shows HOW your heart is adapting &mdash; smoothly or erratically."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"My Ring already shows HRV."</div><div class="a">HRV is one number. This shows the pattern behind it &mdash; like knowing your bench press weight vs. watching your form on video.</div></div>
+            <div class="obj"><div class="q">"I'm young and healthy."</div><div class="a">That's when to start. You're building your baseline. Athletes in their 20s use this to catch overtraining before burnout.</div></div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>United States, India, Canada, Thailand, Philippines, Mexico, Taiwan</strong><br>Trial: 3-day (monthly) / 7-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C&O PRO -->
+      <div class="pp-view active" data-ppview="co-pro">
+        <div class="pcard" id="pp-co-pro">
+          <div class="pcard-head">
+            <div><h4>Cycle &amp; Ovulation Pro</h4><span class="badge b-womens" style="margin-top:6px">Women's Health</span></div>
+            <div class="pcard-badges"><span class="price price-paid">$3.99/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="img-spot"><img src="https://blog.ultrahuman.com/wp-content/uploads/2025/02/biomarkers-1024x576.jpg" alt="Cycle & Ovulation biomarkers and accuracy"></div>
+            <div class="oneliner pink">Clinically validated cycle tracking powered by OvuSense&reg;. Built on 260,000+ real-world cycles from women across 40+ countries. Confirms ovulation with 90%+ accuracy.</div>
+            <div class="card-lbl" style="color:var(--pink)">FOR EVERY WOMAN, EVERY STAGE</div>
+            <div class="pitch-grid">
+              <div class="pitch-item pink"><div class="persona">Trying to conceive</div><div class="line">Confirms ovulation happened, not just predicts</div></div>
+              <div class="pitch-item pink"><div class="persona">Not TTC</div><div class="line">Cycle is a vital sign. This makes it visible</div></div>
+              <div class="pitch-item pink"><div class="persona">PCOS / irregular</div><div class="line">Trained on every kind of cycle, not just 28-day</div></div>
+              <div class="pitch-item pink"><div class="persona">Perimenopause</div><div class="line">Tracks the transition instead of ignoring it</div></div>
+              <div class="pitch-item pink"><div class="persona">Athletes</div><div class="line">Training affects your cycle. This shows how</div></div>
+              <div class="pitch-item pink"><div class="persona">Teens</div><div class="line">Builds a baseline from day one</div></div>
+            </div>
+            <div class="callout" style="border-left-color:var(--pink);background:var(--pink-bg)">If you have a cycle, this is for you. Not just when you're "planning." Always.</div>
+            <div class="card-lbl" style="color:var(--pink)">KEY TALKING POINTS</div>
+            <div class="tp pink">"260,000+ real-world cycles from 40+ countries. Not lab data &mdash; real women, real cycles, real complexity."</div>
+            <div class="tp pink">"90%+ ovulation confirmation. Validated across 4,055 cycles. Median error: 1 day vs. urine OPK."</div>
+            <div class="tp pink">"OvuSense &mdash; 15+ years of fertility science, CE &amp; UKCA certified, FDA registered, ISO 13485."</div>
+            <div class="tp pink">"10 Cycle Flags&trade; &mdash; spots hidden patterns like luteal phase issues, anovulation, false ovulation signals."</div>
+            <div class="tp pink">"Doctor-ready PDF Cycle Reports. Bring real data to your OB-GYN."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"$3.99 for cycle tracking?"</div><div class="a">Free version predicts. This <em>confirms</em> &mdash; backed by 260,000+ cycles. An OPK kit costs $20-40/month and only predicts.</div></div>
+            <div class="obj"><div class="q">"I'm not trying to get pregnant."</div><div class="a">Neither are most users. Cycle reflects hormonal balance, stress, recovery. Monthly health check-in.</div></div>
+            <div class="note"><div class="note-lbl">Internal</div>Pro and Plus are the <strong>same technology</strong>. Pro is where regulatory clearance allows medical claims. Not "better" &mdash; same engine, different language.</div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>United States, United Kingdom, Australia, Canada, EU countries, Norway, Iceland</strong><br>Trial: 7-day (monthly) / 30-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C&O PLUS -->
+      <div class="pp-view active" data-ppview="co-plus">
+        <div class="pcard" id="pp-co-plus">
+          <div class="pcard-head">
+            <div><h4>Cycle &amp; Ovulation Plus</h4><span class="badge b-womens" style="margin-top:6px">Women's Health</span></div>
+            <div class="pcard-badges"><span class="price price-paid">$3.99/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner pink">Advanced cycle tracking that learns from your body. Built on 15 years of reproductive science and massive real-world cycle data. For every woman, every stage.</div>
+            <div class="card-lbl" style="color:var(--pink)">KEY TALKING POINTS</div>
+            <div class="tp pink">"15 years of reproductive science. Massive real-world data from women globally. It's seen every kind of cycle."</div>
+            <div class="tp pink">"Recognizes ovulation patterns with consistency and flags when ovulation may not have occurred."</div>
+            <div class="tp pink">"Supports every cycle &mdash; irregular, PCOS, endometriosis, perimenopause."</div>
+            <div class="tp pink">"10 Cycle Flags surface hidden patterns drawn from years of research."</div>
+            <div class="tp pink">"Generates Cycle Reports &mdash; great for conversations with your doctor."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"My period app works fine."</div><div class="a">Period apps learn from your last few cycles. This learns from global data spanning years, then applies it to your body.</div></div>
+            <div class="note"><div class="note-lbl">Internal &mdash; Language Rules</div><strong>Do NOT use</strong> with Plus: "90% accuracy," "clinically validated," "Class II device," "FDA registered," "OvuSense&reg;." Stick to wellness language on this card.</div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>India, UAE, Singapore, New Zealand, Thailand, Philippines, Mexico, Saudi Arabia, Switzerland, Taiwan + rest of world</strong><br>Trial: 7-day (monthly) / 30-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESPIRATORY -->
+      <div class="pp-view active" data-ppview="respiratory">
+        <div class="pcard" id="pp-respiratory">
+          <div class="pcard-head">
+            <div><h4>Respiratory Health</h4><span class="badge b-sleep" style="margin-top:6px">Sleep</span></div>
+            <div class="pcard-badges"><span class="price price-paid">~$4/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner teal">Detects sleep-disordered breathing while you sleep &mdash; like a sleep lab on your nightstand. Powered by Sleep Cycle, 3 billion+ sessions analyzed.</div>
+            <div class="img-spot"><img src="https://blog.ultrahuman.com/wp-content/uploads/2026/01/1-1024x576.jpg" alt="Respiratory Health PowerPlug"></div>
+            <div class="card-lbl" style="color:var(--teal)">KEY TALKING POINTS</div>
+            <div class="tp teal">"1 in 3 adults show signs of sleep apnea. Most have no idea."</div>
+            <div class="tp teal">"Powered by Sleep Cycle &mdash; 3 billion+ sleep sessions. Largest sleep dataset in the world."</div>
+            <div class="tp teal">"Untreated sleep-disordered breathing increases stroke risk by 46%."</div>
+            <div class="tp teal">"Phone microphone + Ring data &mdash; detects disruptions, scores severity, tracks trends."</div>
+            <div class="tp teal">"Available globally. No country restrictions."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"I don't snore."</div><div class="a">It's not always snoring. Breathing pauses, shallow breathing, disruptions you can't feel.</div></div>
+            <div class="obj"><div class="q">"~$4/month?"</div><div class="a">A clinical sleep study costs hundreds for one night. This runs every night from your nightstand.</div></div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>All 23 countries (Global)</strong><br>Trial: 3-day (monthly) / 7-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TESLA -->
+      <div class="pp-view active" data-ppview="tesla">
+        <div class="pcard" id="pp-tesla">
+          <div class="pcard-head">
+            <div><h4>Tesla UltraSync</h4><span class="badge b-productivity" style="margin-top:6px">Productivity</span></div>
+            <div class="pcard-badges"><span class="price price-paid">$6.90/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner orange">World's first wearable-to-car health integration. Connects your Ring to your Tesla &mdash; sleep, recovery, and stress synced to your driving.</div>
+            <div class="img-spot"><img src="https://blog.ultrahuman.com/wp-content/uploads/2025/06/drive-readiness-score-1-1024x576.png" alt="Tesla UltraSync Drive Readiness Score"></div>
+            <div class="card-lbl" style="color:var(--orange)">HOW IT WORKS</div>
+            <div class="steps">
+              <div class="step"><h6>Before: Drive Readiness Score</h6><p>Sleep, HRV, recovery, circadian phase. Below 40 = not safe. Recommends Chill / Standard / Plaid mode.</p></div>
+              <div class="step"><h6>During: Real-time stress monitoring</h6><p>HR and HRV tracked. Stress spikes mapped to your GPS route. "Emotional map" after each drive.</p></div>
+              <div class="step"><h6>After: Recovery nudges</h6><p>Breathwork, cold exposure suggestions. Every drive logged with duration + average heart rate.</p></div>
+            </div>
+            <div class="card-lbl" style="color:var(--orange)">KEY TALKING POINTS</div>
+            <div class="tp orange">"First wearable that tells you if you're fit to drive. Not Apple, not Garmin, not Oura."</div>
+            <div class="tp orange">"Driving tired is as dangerous as driving drunk. No breathalyzer for fatigue &mdash; until now."</div>
+            <div class="tp orange">"Smart Climate Control &mdash; car adjusts cabin temp to your body. Tap 'Do it for me.'"</div>
+            <div class="tp orange">"Fun nudges: 'Your car slept more than you.' 'Your car is more charged than you.'"</div>
+            <div class="tp orange">"Health data never sent to Tesla. Processed locally."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"$6.90? Most expensive."</div><div class="a">Only product connecting a wearable to a car. Safety feature. Less than one coffee a week.</div></div>
+            <div class="note"><div class="note-lbl">Internal</div>Uses Tesla's public APIs &mdash; no formal partnership. Name: "UltraSync with Tesla" or "UltraSync for Tesla."</div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>20 countries (not available in Netherlands, Belgium, Taiwan)</strong><br>Trial: 3-day (monthly only, no annual plan)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIGRAINE -->
+      <div class="pp-view active" data-ppview="migraine">
+        <div class="pcard" id="pp-migraine">
+          <div class="pcard-head">
+            <div><h4>Migraine</h4><span class="badge b-productivity" style="margin-top:6px">Productivity</span></div>
+            <div class="pcard-badges"><span class="price price-paid">$5.99/mo</span></div>
+          </div>
+          <div class="pcard-body">
+            <div class="oneliner orange">8-week guided wellness journey combining Ring biometric data with behavioral techniques from Click Therapeutics &mdash; the company behind the first FDA-authorized digital migraine therapeutic.</div>
+            <div class="img-spot"><div class="img-spot-placeholder" style="background:var(--orange-bg);color:var(--orange)">Add app screenshot &mdash; Migraine logging screen (from app)</div></div>
+            <div class="card-lbl" style="color:var(--orange)">KEY TALKING POINTS</div>
+            <div class="tp orange">"Most migraine tools are historians. This reads the signals your body was sending 24-72 hours before."</div>
+            <div class="tp orange">"1 in 7 people get migraines. 3x more women. 60%+ report menstrual connection."</div>
+            <div class="tp orange">"Logs an episode in 90 seconds. 5 screens. Ring fills in sleep, HRV, recovery, cycle phase."</div>
+            <div class="tp orange">"Not another pill. 8 weeks of learning what triggers YOUR migraines."</div>
+            <div class="tp orange">"Built with Click Therapeutics &mdash; same principles as their FDA-authorized treatment."</div>
+            <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+            <div class="obj"><div class="q">"I already take medication."</div><div class="a">Keep taking it. This shows why migraines keep happening, so you can reduce frequency. Tracks if meds are working.</div></div>
+            <div class="obj"><div class="q">"Is this a medical device?"</div><div class="a">No &mdash; a wellness product. Built on same principles as Click's FDA-authorized treatment.</div></div>
+            <div class="note"><div class="note-lbl">Internal &mdash; Language</div>This is a <strong>wellness product, not a SaMD</strong>. Cannot say "treats," "cures," "prevents," or "diagnoses." Cross-sell: C&amp;O users are #1 target.</div>
+            <div class="avail-footer"><span class="region-label">Available in</span><strong>India &amp; UAE only</strong> &nbsp;&middot;&nbsp; Launched March 2026<br>Trial: 3-day (monthly) / 7-day (yearly)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ==================== TAB: FREE POWERPLUGS ==================== -->
+<div class="tab-content" id="tab-free">
+  <section class="sec">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--blue)">FREE POWERPLUGS</div>
+      <h2>Free PowerPlugs</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--blue),var(--violet))"></div>
+      <p class="sub">12 free features. No extra cost, just activate.</p>
+
+      <!-- PRODUCTIVITY -->
+      <div class="cat-hdr"><div class="cat-dot" style="background:var(--orange)"></div><h3>Productivity</h3><span class="cnt">4 PowerPlugs</span></div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Caffeine Window</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner orange">When to drink coffee, when to stop. Personalized to last night's sleep &mdash; not a generic rule.</div>
+          <div class="card-lbl" style="color:var(--orange)">HOW IT WORKS</div>
+          <div class="tp orange"><strong>Yellow zone (right after waking):</strong> Your body's natural wake-up system needs ~90 min to finish. Coffee too early blocks it &mdash; less effective, harder crash.</div>
+          <div class="tp orange"><strong>Green zone (~2 hours post-wake):</strong> Coffee works at full power. Your personal window, different every day.</div>
+          <div class="tp orange"><strong>Red zone (evening):</strong> Caffeine has a 5-6 hour half-life. 3pm coffee = 50% active at 9pm. App calculates your personal cut-off.</div>
+          <div class="tp orange"><strong>Bonus system:</strong> Great recovery overnight? Later cut-off. Bad night? Early cut-off or full Caffeine Detox day.</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Phase Alignment</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner orange">Your personal circadian rhythm decoded into daily guidance. Best times for light, exercise, winding down.</div>
+          <div class="tp orange">"Generic advice says 'sleep at 11pm.' This tells you YOUR ideal bedtime and peak alertness."</div>
+          <div class="tp orange">"Your first 1,700 steps at the right time can shift your bedtime earlier."</div>
+          <div class="tp orange">"Recalculates daily. Travel, jet lag &mdash; it adapts."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Vitamin D</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner orange">Daily sunlight needs based on skin type, GPS, live UV. Auto-detects sun exposure.</div>
+          <div class="tp orange">"1 billion people are Vitamin D deficient. This gives daily, location-aware data &mdash; free."</div>
+          <div class="tp orange">"Auto-detects sunlight when you're outside. You can also log manually for more precision."</div>
+          <div class="tp orange">"Exact minutes needed, best time of day, burn prevention alerts."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Screen Time</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner orange">4 personalized phases aligned to your sleep. Doesn't block &mdash; gives context.</div>
+          <div class="tp orange">"No phone 1 hour before YOUR actual bedtime &mdash; which was 12:30am last night."</div>
+          <div class="tp orange">"Connects screen habits to sleep: 'You slept 30 min longer &mdash; likely less screen time before bed.'"</div>
+        </div>
+      </div>
+
+      <!-- WOMEN'S HEALTH -->
+      <div class="cat-hdr" style="margin-top:48px"><div class="cat-dot" style="background:var(--pink)"></div><h3>Women's Health</h3><span class="cnt">2 Free</span></div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Cycle &amp; Ovulation (Free)</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner pink">Smart cycle tracking with 3 live biomarkers. Already enabled for every female user. The starting point.</div>
+          <div class="card-lbl" style="color:var(--pink)">THE UPSELL PITCH</div>
+          <div class="tp pink"><strong>Open with free:</strong> "You already have cycle tracking. 3 biomarkers, not calendar math."</div>
+          <div class="tp pink"><strong>Plant the seed:</strong> "This predicts ovulation. But ~20% of cycles, ovulation is delayed or absent. Prediction can't catch that."</div>
+          <div class="tp pink"><strong>Bridge to Pro/Plus:</strong> "Ovulation confirmation, 10 Cycle Flags, 12-cycle predictions, doctor-ready reports &mdash; $3.99/mo with free trial."</div>
+          <div class="tp" style="border-left-color:var(--green)"><strong>No pressure:</strong> "Free version is great. Upgrade is there when you're curious."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Pregnancy Insights</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner pink">Recalibrates all Ring scores for pregnancy. Each trimester gets different baselines.</div>
+          <div class="tp pink">"Standard wearables break during pregnancy. Heart rate up 25%? Normal &mdash; but scores tank without this."</div>
+          <div class="tp pink">"When baby arrives, switch to New Parent mode."</div>
+        </div>
+      </div>
+
+      <!-- SLEEP -->
+      <div class="cat-hdr" style="margin-top:48px"><div class="cat-dot" style="background:var(--teal)"></div><h3>Sleep</h3><span class="cnt">4 Free</span></div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Smart Alarm</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner teal">Wakes you at lightest sleep phase within a gentle window. Never oversleep.</div>
+          <div class="tp teal">"Waking from light vs deep sleep changes how you feel for 2-4 hours."</div>
+          <div class="tp teal">"Can wait until sleep debt is repaid. No other alarm does that."</div>
+          <div class="tp teal">"Free. No reason not to activate."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Social Jetlag</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner teal">Measures your weekday-weekend sleep gap and shows what it costs your body.</div>
+          <div class="tp teal">"Sleeping in on weekends feels like recovery. It's making Monday harder."</div>
+          <div class="tp teal">"Each hour of social jetlag = 33% higher obesity odds. Metabolic, not just tiredness."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>New Parent</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner teal">Scoring for fragmented sleep. Naps count. Baby wearing counts.</div>
+          <div class="tp teal">"Nap Detection V2 &mdash; 1M+ naps. 15-minute nap counts toward recovery."</div>
+          <div class="tp teal">"Baby Wearing is a workout. 8-15 pounds for hours. Recognized."</div>
+          <div class="tp teal">"Step goal drops to 7,000. Realistic."</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>Shift Work</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner teal">Scoring for non-standard schedules. 9am sleep scored same as midnight.</div>
+          <div class="tp teal">"1 in 5 workers on non-standard hours. Only ring built for shift work."</div>
+          <div class="tp teal">"Auto-detects pattern. No manual schedule input."</div>
+          <div class="tp teal">"Nurses, doctors, police, pilots &mdash; if they mention shifts, instant pitch."</div>
+        </div>
+      </div>
+
+      <!-- LONGEVITY & WELLNESS -->
+      <div class="cat-hdr" style="margin-top:48px"><div class="cat-dot" style="background:var(--red)"></div><h3>Longevity &amp; Wellness</h3><span class="cnt">2 Free</span></div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>GLP-1 Management</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner red">First smart ring with a dedicated GLP-1 mode. Track if medication is working &mdash; sleep, HRV, heart rate, recovery &mdash; contextualized to your medication timeline. In US, India, UAE: consult a doctor and order medication through the app.</div>
+          <div class="card-lbl" style="color:var(--red)">WHAT IS GLP-1? &mdash; KNOW THIS</div>
+          <div class="tp red"><strong>GLP-1</strong> = a natural gut hormone that controls fullness and blood sugar. GLP-1 medications (Ozempic, Wegovy, Mounjaro, Zepbound) mimic this at higher levels.</div>
+          <div class="tp red"><strong>Originally for diabetes,</strong> now widely used for weight management. Can help lose 15-20% body weight &mdash; but works best with sleep, exercise, and nutrition tracking.</div>
+          <div class="tp red"><strong>The gap:</strong> Users get a prescription and have zero visibility between doctor visits. Ring fills that gap with nightly biometric data.</div>
+          <div style="margin:16px 0"></div>
+          <div class="card-lbl" style="color:var(--red)">KEY TALKING POINTS</div>
+          <div class="tp red">"50% of GLP-1 users quit within 12 months. No visibility between clinic visits. Ring gives a nightly feedback loop."</div>
+          <div class="tp red">"Shows if sleep is improving, HRV trending up, recovery climbing &mdash; even during rough first weeks."</div>
+          <div class="tp red">"GLP-1 + exercise protects muscle. Ring flags when activity drops."</div>
+          <div class="tp red">"Start tracking BEFORE starting medication. Baseline matters."</div>
+          <div class="tp red">"Ring + M1 CGM + GLP-1 PowerPlug = most comprehensive metabolic setup on any wearable."</div>
+          <div class="card-lbl" style="color:var(--red)">IN-APP CONSULT &amp; MEDICATION (US, INDIA, UAE)</div>
+          <div class="tp"><strong>US:</strong> Pocket Doctor &mdash; licensed physician in-app, prescription if approved, medication shipped. From $1,243/month.</div>
+          <div class="tp"><strong>India:</strong> Tata 1mg &mdash; video teleconsult, prescription, delivery. Nurse home service for injections.</div>
+          <div class="tp"><strong>UAE:</strong> Valeo &mdash; audio/video consult, delivery. Nurse appointments available.</div>
+          <div class="card-lbl" style="color:var(--text3)">OBJECTIONS</div>
+          <div class="obj"><div class="q">"I get medication elsewhere."</div><div class="a">Just activate the free PowerPlug. It recontextualizes all Ring data for GLP-1. Monitoring alone is valuable.</div></div>
+          <div class="obj"><div class="q">"Is this safe?"</div><div class="a">Real licensed physicians. If they say no, you're not charged. Ring adds Safety Radar on top.</div></div>
+          <div class="note"><div class="note-lbl">Internal &mdash; Language</div><strong>Wellness product, not a SaMD.</strong> Never name drugs in UAE. Never make weight loss promises. Say "consult a doctor" / "weight management support." In US and India you can name specific medications.</div>
+          <div class="avail-footer"><span class="region-label">Available in</span><strong>Full service (consult + medication):</strong> United States, India, UAE &nbsp;&middot;&nbsp; <strong>Monitoring only:</strong> Global</div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-head"><div><h4>BetterHelp</h4></div><span class="price price-free">Free</span></div>
+        <div class="pcard-body">
+          <div class="oneliner">Daily therapist-written mental wellness reads &mdash; 3 minutes every morning. 15+ topics. Powered by BetterHelp.</div>
+          <div class="tp">"Therapist-written, not random wellness content. 15+ topics. Free."</div>
+          <div class="tp">"Each read opens with a micro-mindfulness exercise."</div>
+          <div class="tp">"Go deeper: 50% off first month of BetterHelp therapy through the app."</div>
+          <div class="note"><div class="note-lbl">Internal</div>US: BetterHelp at 50% off = all PowerPlugs free for 1 year. Canada/UK: 50% off = free Ring AIR.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== TAB: RECOMMEND ==================== -->
+<div class="tab-content" id="tab-recommend">
+  <section class="sec">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--violet)">RECOMMENDATION GUIDE</div>
+      <h2>Who Gets What</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--violet),var(--pink))"></div>
+      <p class="sub">Don't overwhelm. Start with 1-2 based on who the customer is.</p>
+
+      <div class="table-wrap">
+        <table class="rec-table">
+          <thead><tr><th>If the customer is...</th><th>Start with</th><th>Then mention</th></tr></thead>
+          <tbody>
+            <tr><td>A coffee drinker</td><td><strong>Caffeine Window</strong></td><td>Phase Alignment</td></tr>
+            <tr><td>A woman</td><td><strong>C&amp;O Free</strong> (already on)</td><td>Upsell to C&amp;O Pro/Plus</td></tr>
+            <tr><td>Pregnant</td><td><strong>Pregnancy Insights</strong></td><td>New Parent (when baby arrives)</td></tr>
+            <tr><td>A new parent</td><td><strong>New Parent</strong></td><td>Smart Alarm</td></tr>
+            <tr><td>On GLP-1 or interested</td><td><strong>GLP-1 Management</strong></td><td>In-app consult (US/IN/UAE)</td></tr>
+            <tr><td>A Tesla owner</td><td><strong>Tesla UltraSync</strong></td><td>&mdash;</td></tr>
+            <tr><td>Gets migraines (IN/UAE)</td><td><strong>Migraine</strong></td><td>C&amp;O (if female)</td></tr>
+            <tr><td>A shift worker</td><td><strong>Shift Work</strong></td><td>Smart Alarm</td></tr>
+            <tr><td>Heart health</td><td><strong>AFib or Cardio</strong></td><td>&mdash;</td></tr>
+            <tr><td>Sleep concerns</td><td><strong>Respiratory + Smart Alarm</strong></td><td>Social Jetlag</td></tr>
+            <tr><td>General wellness</td><td><strong>BetterHelp + Caffeine Window</strong></td><td>Vitamin D</td></tr>
+            <tr><td>Late-night scroller</td><td><strong>Screen Time</strong></td><td>Smart Alarm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== TAB: FAQ ==================== -->
+<div class="tab-content" id="tab-faq">
+  <section class="sec">
+    <div class="wrap">
+      <div class="lbl" style="color:var(--teal)">FAQ</div>
+      <h2>Common Questions</h2>
+      <div class="title-line" style="background:linear-gradient(90deg,var(--teal),var(--blue))"></div>
+      <p class="sub">What customers ask and what to say.</p>
+
+      <div class="faq-list" style="max-width:800px">
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Why do some PowerPlugs cost money if the Ring has no subscription?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Paid PowerPlugs use licensed technology from specialized partners &mdash; FibriCheck, OvuSense, Sleep Cycle, Click Therapeutics. You're paying for their expertise, not an Ultrahuman subscription. Free PowerPlugs use Ultrahuman's own algorithms.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I run multiple PowerPlugs at the same time?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Yes. They run simultaneously. Exception: C&amp;O and Pregnancy Insights can't be active at the same time.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Do paid PowerPlugs have a free trial?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Yes, every paid PowerPlug. Typically 3-day (monthly) and 7-day (yearly). C&amp;O has 7-day and 30-day.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Why don't I see certain PowerPlugs in my app?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Some are region-specific. AFib and Cardio never in the same country. C&amp;O Pro and Plus never in the same country. Migraine is India &amp; UAE only. You see what's available in your region.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">What's the difference between C&amp;O Free and Pro/Plus?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Free predicts fertile window with 3 biomarkers. Pro/Plus adds ovulation confirmation, 10 Cycle Flags, 12-cycle predictions, and doctor-ready reports. Free is the dashboard, Pro/Plus is the diagnostic layer.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Are any PowerPlugs medical devices?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">C&amp;O Pro uses OvuSense (CE/UKCA Class IIa, FDA registered). AFib uses FibriCheck (CE-marked, FDA-cleared). Migraine is a wellness product, not a SaMD. All others are general wellness.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I get GLP-1 medication through the app?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">In US, India, UAE &mdash; yes. Consult a licensed doctor, get prescription if approved, medication delivered. The GLP-1 PowerPlug (monitoring) is free and global.</div></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="faq(this)">How do I cancel a paid PowerPlug?<span class="plus">+</span></div><div class="faq-ans"><div class="faq-ans-inner">Through the app. Cancel anytime &mdash; access continues until end of billing period.</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <p>PowerPlugs Training Guide &mdash; Ultrahuman &mdash; For Retail Promoters</p>
+  <p style="margin-top:6px">Last updated March 2026</p>
+</footer>
+
+<script>
+// --- TAB SWITCHING ---
+const tabs = document.querySelectorAll('.tab-btn');
+const contents = document.querySelectorAll('.tab-content');
+
+function switchTab(tabId) {
+  // Update tab buttons
+  tabs.forEach(t => t.classList.remove('active'));
+  const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (targetBtn) targetBtn.classList.add('active');
+
+  // Update content
+  contents.forEach(c => c.classList.remove('active'));
+  const targetContent = document.getElementById('tab-' + tabId);
+  if (targetContent) targetContent.classList.add('active');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Close dropdown
+  document.querySelector('.paid-tab-wrap').classList.remove('open');
+}
+
+// Tab click handlers
+tabs.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    const tab = btn.dataset.tab;
+    if (tab) switchTab(tab);
+  });
+});
+
+// --- PAID DROPDOWN ---
+const paidWrap = document.querySelector('.paid-tab-wrap');
+const paidTrigger = paidWrap.querySelector('.paid-dd-trigger');
+
+paidTrigger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  // If already on paid tab, toggle dropdown
+  if (paidTrigger.classList.contains('active')) {
+    paidWrap.classList.toggle('open');
+  } else {
+    // Switch to paid tab and show all
+    switchTab('paid');
+    showAllPaid();
+    paidWrap.classList.add('open');
+  }
+});
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+  if (!paidWrap.contains(e.target)) {
+    paidWrap.classList.remove('open');
+  }
+});
+
+// Dropdown item click
+document.querySelectorAll('.paid-dropdown .dd-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const pp = item.dataset.pp;
+    switchTab('paid');
+    if (pp === 'all') {
+      showAllPaid();
+    } else {
+      showSinglePP(pp);
+    }
+    paidWrap.classList.remove('open');
+
+    // Update dd active state
+    document.querySelectorAll('.dd-item').forEach(d => d.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// --- PP NAV BUTTONS (within paid tab) ---
+document.querySelectorAll('.pp-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pp = btn.dataset.pp;
+    if (pp === 'all') {
+      showAllPaid();
+    } else {
+      showSinglePP(pp);
+    }
+  });
+});
+
+function showAllPaid() {
+  document.querySelectorAll('.pp-view').forEach(v => v.classList.add('active'));
+  document.querySelectorAll('.pp-nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.pp-nav-btn[data-pp="all"]').classList.add('active');
+}
+
+function showSinglePP(pp) {
+  document.querySelectorAll('.pp-view').forEach(v => {
+    v.classList.toggle('active', v.dataset.ppview === pp);
+  });
+  document.querySelectorAll('.pp-nav-btn').forEach(b => b.classList.remove('active'));
+  const navBtn = document.querySelector(`.pp-nav-btn[data-pp="${pp}"]`);
+  if (navBtn) navBtn.classList.add('active');
+
+  // Scroll the card into view
+  const card = document.getElementById('pp-' + pp);
+  if (card) {
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+}
+
+// --- FAQ ---
+function faq(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
